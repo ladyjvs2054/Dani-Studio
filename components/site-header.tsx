@@ -9,14 +9,14 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 glass">
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/80 border-b border-rose-900/5">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20 md:px-8">
         <a href="#inicio" className="flex flex-col leading-none">
-          <span className="font-serif text-xl font-semibold tracking-tight text-foreground md:text-2xl">
+          <span className="font-serif text-xl font-semibold tracking-tight text-[#2D2424] md:text-2xl">
             Dani <span className="text-gold-gradient">Studio</span>
           </span>
-          <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-muted-foreground">
-            Beauty Atelier
+          <span className="text-[10px] font-medium uppercase tracking-[0.35em] text-zinc-600">
+            Estética & Bienestar
           </span>
         </a>
 
@@ -25,7 +25,7 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="relative text-sm font-medium text-zinc-600 transition-colors hover:text-[#2D2424]"
             >
               {item.label}
             </a>

@@ -16,9 +16,9 @@ const jakarta = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Dani Studio — Estética & Belleza de Alta Gama | Candelaria, Valle',
+  title: 'Dani Studio — Estética & Bienestar | Candelaria, Valle',
   description:
-    'Dani Studio: clínica de belleza exclusiva en Candelaria, Valle. Faciales, pestañas, cejas y tratamientos premium. Reserva tu cita por WhatsApp.',
+    'Dani Studio: estudio de estética en Candelaria, Valle. Faciales, pestañas, cejas y tratamientos corporales. Reserva tu cita por WhatsApp.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FDFBF7',
+  themeColor: '#FAF8F5',
   colorScheme: 'light',
 }
 
@@ -42,7 +42,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={`${playfair.variable} ${jakarta.variable} bg-background`}>
+      <head>
+        <link rel="preload" as="image" href="/images/hero.webp" fetchPriority="high" />
+        <link rel="preload" as="video" href="/videos/hero.mp4" />
+      </head>
       <body className="font-sans antialiased">
+        <div
+          aria-hidden="true"
+          className="animate-aurora pointer-events-none fixed inset-0 -z-10 h-[200%] w-[200%] bg-[radial-gradient(circle_at_30%_20%,color-mix(in_oklch,var(--accent)_22%,transparent),transparent_45%),radial-gradient(circle_at_70%_65%,color-mix(in_oklch,var(--gold-soft)_20%,transparent),transparent_45%)]"
+        />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

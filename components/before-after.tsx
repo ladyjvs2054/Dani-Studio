@@ -18,20 +18,21 @@ export function BeforeAfter() {
   }, [])
 
   return (
-    <section id="resultados" className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+    <section id="resultados" className="bg-[#FAF8F5] py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
       <div className="grid items-center gap-12 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">Galería de resultados</p>
-          <h2 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-[#2D2424] md:text-5xl">
             El antes y el después que habla por sí solo
           </h2>
-          <p className="mt-5 text-pretty leading-relaxed text-muted-foreground">
+          <p className="mt-5 text-pretty leading-relaxed text-zinc-600">
             Desliza para descubrir la transformación. Resultados reales de nuestras clientas tras sus tratamientos
-            faciales premium.
+            faciales.
           </p>
           <ul className="mt-8 space-y-3">
             {["Piel visiblemente más luminosa", "Textura suave y uniforme", "Efecto glow duradero"].map((item) => (
-              <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+              <li key={item} className="flex items-center gap-3 text-sm text-zinc-600">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-primary">✓</span>
                 {item}
               </li>
@@ -42,7 +43,7 @@ export function BeforeAfter() {
         <div className="animate-fade-up [animation-delay:120ms]">
           <div
             ref={containerRef}
-            className="relative aspect-square w-full select-none overflow-hidden rounded-[2rem] border border-border/70 shadow-[0_30px_80px_-20px_rgba(120,90,50,0.3)]"
+            className="relative aspect-square w-full select-none overflow-hidden rounded-[2rem] border border-amber-900/5 shadow-[0_30px_80px_-20px_rgba(120,90,50,0.3)]"
             onMouseMove={(e) => dragging.current && updateFromClientX(e.clientX)}
             onMouseUp={() => (dragging.current = false)}
             onMouseLeave={() => (dragging.current = false)}
@@ -59,7 +60,7 @@ export function BeforeAfter() {
               <div className="relative h-full" style={{ width: containerRef.current?.clientWidth ?? "100%" }}>
                 <Image src="/images/before.webp" alt="Piel antes del tratamiento facial" fill className="object-cover" />
               </div>
-              <span className="glass absolute bottom-4 left-4 rounded-full border border-border/70 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
+              <span className="glass absolute bottom-4 left-4 rounded-full border border-amber-900/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#2D2424]">
                 Antes
               </span>
             </div>
@@ -88,6 +89,7 @@ export function BeforeAfter() {
             />
           </div>
         </div>
+      </div>
       </div>
     </section>
   )

@@ -23,15 +23,15 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section id="testimonios" className="relative overflow-hidden py-20 md:py-28">
+    <section id="testimonios" className="relative overflow-hidden bg-[#F5EFEA] py-20 md:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold-soft/40 blur-3xl"
+        className="animate-blob pointer-events-none absolute left-1/2 top-0 h-72 w-72 -translate-x-1/2 rounded-full bg-gold-soft/40 blur-3xl"
       />
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-primary">Lo que dicen de nosotras</p>
-          <h2 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-foreground md:text-5xl">
+          <h2 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-[#2D2424] md:text-5xl">
             Historias que brillan
           </h2>
         </div>
@@ -40,17 +40,17 @@ export function Testimonials() {
           {TESTIMONIALS.map((t, i) => (
             <figure
               key={t.name}
-              className="glass animate-fade-up flex flex-col rounded-3xl border border-border/70 p-7 shadow-[0_20px_50px_-24px_rgba(120,90,50,0.35)]"
+              className="animate-fade-up flex flex-col rounded-3xl border border-amber-900/5 bg-white p-7 shadow-md"
               style={{ animationDelay: `${i * 100}ms` }}
             >
               <Quote className="h-8 w-8 text-primary/50" strokeWidth={1.5} />
-              <blockquote className="mt-4 flex-1 text-pretty font-serif text-lg italic leading-relaxed text-foreground">
+              <blockquote className="mt-4 flex-1 text-pretty font-serif text-lg italic leading-relaxed text-zinc-600">
                 {t.quote}
               </blockquote>
-              <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-5">
+              <div className="mt-6 flex items-center justify-between border-t border-amber-900/10 pt-5">
                 <figcaption>
-                  <p className="text-sm font-semibold text-foreground">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">{t.detail}</p>
+                  <p className="text-sm font-semibold text-[#2D2424]">{t.name}</p>
+                  <p className="text-xs text-zinc-600">{t.detail}</p>
                 </figcaption>
                 <div className="flex gap-0.5" aria-label="5 de 5 estrellas">
                   {Array.from({ length: 5 }).map((_, s) => (
