@@ -1,4 +1,14 @@
+import { Check } from "lucide-react"
 import Image from "next/image"
+
+const FEATURES = [
+  "Atención personalizada",
+  "Tratamientos faciales y corporales",
+  "Diferentes técnicas y aparatología",
+  "Espacio cómodo y privado",
+  "Orientación según tus objetivos",
+  "Atención con cita previa",
+]
 
 export function Studio() {
   return (
@@ -18,23 +28,33 @@ export function Studio() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-pink-200">Sobre el estudio</p>
-            <h2 className="mt-4 text-balance font-serif text-3xl font-medium tracking-tight text-white md:text-5xl">
-              Un espacio para consentirte en Candelaria
+            <p className="text-xs font-semibold uppercase tracking-widest text-pink-200 mb-2">¿Por qué Dani Studio?</p>
+            <h2 className="text-white font-serif font-bold text-3xl md:text-4xl leading-tight mb-4">
+              Más que un tratamiento, una experiencia
             </h2>
-            <p className="mt-5 text-pretty leading-relaxed text-pink-50/90">
-              Dani Studio nació con la idea de ofrecer un lugar donde te sientas cómoda y bien cuidada.
-              Un espacio cercano, familiar, donde cada detalle está pensado para que disfrutes.
+            <p className="text-rose-50/90 font-sans text-base leading-relaxed mb-4">
+              En Dani Studio queremos que te sientas cómoda, escuchada y segura durante tu proceso.
             </p>
-            <p className="mt-4 text-pretty leading-relaxed text-pink-50/90">
-              Aquí no solo vas a mejorar tu piel o tu mirada: vas a vivir una experiencia de bienestar
-              con atención personalizada y productos que realmente funcionan.
+
+            <ul className="space-y-3">
+              {FEATURES.map((feature) => (
+                <li key={feature} className="flex items-center gap-3 text-rose-50/90 font-sans text-base">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15">
+                    <Check className="h-4 w-4 text-pink-200" strokeWidth={2.5} />
+                  </span>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-6 text-rose-50/90 font-sans text-base leading-relaxed">
+              Tu belleza merece tiempo, cuidado y dedicación.
             </p>
 
             <div className="mt-8 flex items-center gap-4">
               <div className="flex flex-col">
-                <span className="font-serif text-lg font-semibold text-white">Daniela R.</span>
-                <span className="text-sm text-pink-200">Fundadora & especialista en estética</span>
+                <span className="font-bold text-lg text-white">Daniela B.</span>
+                <span className="text-pink-200 font-medium text-sm">Fundadora & especialista en estética</span>
               </div>
             </div>
           </div>

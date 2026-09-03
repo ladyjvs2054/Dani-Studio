@@ -36,7 +36,7 @@ export function Hero() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-amber-900/10 bg-white/70 px-4 py-1.5 text-xs font-medium tracking-wide text-zinc-600 backdrop-blur">
             <MapPin className="h-3.5 w-3.5 text-primary" strokeWidth={2} />
-            Candelaria, Valle
+            Cabuyal, Candelaria, Valle
           </span>
 
           <h1 className="mt-6 text-balance font-serif text-4xl font-medium leading-[1.05] tracking-tight text-[#2D2424] sm:text-5xl md:text-6xl">

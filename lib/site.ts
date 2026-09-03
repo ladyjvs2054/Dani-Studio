@@ -6,6 +6,6 @@ export function whatsappUrl(message = "Hola Dani Studio, me gustaría reservar m
 
 export const SITE = {
   name: "Dani Studio",
-  location: "Candelaria, Valle",
+  location: "Cabuyal, Candelaria, Valle",
   tagline: "Estética & Belleza de Alta Gama",
 }

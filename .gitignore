@@ -9,7 +9,15 @@ __v0_jsx-dev-runtime.ts
 # Environment variables
 .env*.local
 
-# Common ignores
-node_modules
+# Next.js build output & ignores
 .next/
+out/
+node_modules/
 .DS_Store
+
+# Common ignores
+dist/
+build/
+.tmp/
+.cache/
+.env

@@ -2,9 +2,9 @@ import { whatsappUrl } from "@/lib/site"
 
 const NAV = [
   { label: "Servicios", href: "#servicios" },
+  { label: "Promociones", href: "#promociones" },
   { label: "Resultados", href: "#resultados" },
   { label: "Estudio", href: "#estudio" },
-  { label: "Testimonios", href: "#testimonios" },
 ]
 
 export function SiteHeader() {

@@ -16,9 +16,9 @@ const jakarta = Plus_Jakarta_Sans({
 })
 
 export const metadata: Metadata = {
-  title: 'Dani Studio — Estética & Bienestar | Candelaria, Valle',
+  title: 'Dani Studio — Estética & Bienestar | Cabuyal, Candelaria, Valle',
   description:
-    'Dani Studio: estudio de estética en Candelaria, Valle. Faciales, pestañas, cejas y tratamientos corporales. Reserva tu cita por WhatsApp.',
+    'Dani Studio: estudio de estética en Cabuyal, Candelaria, Valle. Faciales, pestañas, cejas y tratamientos corporales. Reserva tu cita por WhatsApp.',
   generator: 'v0.app',
   icons: {
     icon: [

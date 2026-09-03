@@ -15,7 +15,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "El ambiente es de otro nivel, me sentí consentida en todo momento. Sin duda mi estudio de confianza en Candelaria.",
+      "El ambiente es de otro nivel, me sentí consentida en todo momento. Sin duda mi estudio de confianza en Cabuyal, Candelaria.",
     name: "Laura T.",
     detail: "Ritual Corporal Gold",
   },
