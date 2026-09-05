@@ -13,20 +13,17 @@ const FEATURES = [
 export function Studio() {
   return (
     <section id="estudio" className="relative overflow-hidden bg-[#794A6B] py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-8">
+      <div aria-hidden="true" className="absolute inset-0 opacity-20">
+        <Image
+          src="/images/FondoListaParaConsentirte.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid items-center gap-12 md:grid-cols-2">
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-[2rem] border-2 border-white/20 shadow-2xl">
-              <Image
-                src="/images/daniMoradoInicio.webp"
-                alt="Daniela, fundadora y especialista de Dani Studio"
-                width={640}
-                height={800}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </div>
-
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-pink-200 mb-2">¿Por qué Dani Studio?</p>
             <h2 className="text-white font-serif font-bold text-3xl md:text-4xl leading-tight mb-4">
@@ -56,6 +53,20 @@ export function Studio() {
                 <span className="font-bold text-lg text-white">Daniela B.</span>
                 <span className="text-pink-200 font-medium text-sm">Fundadora & especialista en estética</span>
               </div>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-[2rem] border-2 border-white/20 shadow-2xl">
+              <Image
+                src="/images/daniMoradoInicio.webp"
+                alt="Daniela, fundadora y especialista de Dani Studio"
+                width={640}
+                height={800}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                priority
+                className="h-full w-full object-cover"
+              />
             </div>
           </div>
         </div>

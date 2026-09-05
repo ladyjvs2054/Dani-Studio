@@ -1,23 +1,37 @@
+import Image from "next/image"
 import { MapPin, Sparkles } from "lucide-react"
 import { whatsappUrl } from "@/lib/site"
 
 export function Hero() {
   return (
     <section id="inicio" className="relative overflow-hidden bg-[#FAF8F5]">
-      {/* background video */}
+      {/* poster optimizado como base (LCP rápido) */}
+      <div aria-hidden="true" className="absolute inset-0 z-0">
+        <Image
+          src="/images/hero-poster.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
+      {/* video de fondo único; el poster coincide con la imagen base */}
       <video
         src="/videos/hero.mp4"
-        poster="/images/hero.webp"
+        poster="/images/hero-poster.webp"
         autoPlay
         loop
         muted
         playsInline
-        preload="auto"
-        fetchPriority="high"
+        preload="metadata"
+        fetchPriority="low"
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none z-0"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
       />
+      {/* overlay único de contraste */}
+      <div aria-hidden="true" className="absolute inset-0 z-0 bg-[#FAF8F5]/50" />
       {/* soft ambient glow */}
       <div
         aria-hidden="true"

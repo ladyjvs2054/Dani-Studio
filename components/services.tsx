@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { ArrowUpRight, Search } from "lucide-react"
 import { Cormorant_Garamond } from "next/font/google"
 import { whatsappUrl } from "@/lib/site"
@@ -21,7 +22,7 @@ const CATEGORIES: { id: string; label: string; services: Service[] }[] = [
     services: [
       { name: "Diseño de Cejas en Henna", desc: "Trazado personalizado con henna natural para definir y colorear tus cejas hasta por 2 semanas.", price: "$28.000", duration: "45 min", image: "/images/cejasHenna.webp" },
       { name: "Laminado de Cejas", desc: "Técnica que alinea, fija y da volumen a las cejas con acabado natural y duradero.", price: "$45.000", duration: "60 min", image: "/images/Cejas1.webp" },
-      { name: "Micropigmentación de Cejas", desc: "Diseño semipermanente pelo a pelo para cejas definidas con apariencia natural.", price: "$170.000", duration: "120 min", image: "/images/MicropigmentacionCejas.webp" },
+      { name: "Micropigmentación de Cejas", desc: "Diseño semipermanente pelo a pelo para cejas definidas con apariencia natural.", price: "$170.000", duration: "120 min", image: "/images/MicropigmentacionCejasReal.webp" },
     ],
   },
   {
@@ -49,18 +50,18 @@ const CATEGORIES: { id: string; label: string; services: Service[] }[] = [
     id: "cuerpo",
     label: "Corporal",
     services: [
-      { name: "Masaje Reductor", desc: "Técnica manual de presión profunda focalizada en zonas de acumulación grasa y retención de líquidos.", price: "$150.000", duration: "60 min", image: "/images/masajeReductor1.webp" },
-      { name: "Maderoterapia", desc: "Masaje con instrumentos de madera que drena, tonifica y remodela el tejido conectivo.", price: "$130.000", duration: "60 min", image: "/images/maderoterapiawebp.webp" },
-      { name: "Hidrolipoclasia", desc: "Combinación de hidratación, exfoliación y drenaje para tratar la celulitis y flacidez localizada.", price: "$260.000", duration: "90 min", image: "/images/hidrolipoclasia.webp" },
+      { name: "Masaje Reductor", desc: "Técnica manual de presión profunda focalizada en zonas de acumulación grasa y retención de líquidos.", price: "A consultar", duration: "60 min", image: "/images/masajeReductor1.webp" },
+      { name: "Maderoterapia", desc: "Masaje con instrumentos de madera que drena, tonifica y remodela el tejido conectivo.", price: "A consultar", duration: "60 min", image: "/images/maderoterapiawebp.webp" },
+      { name: "Hidrolipoclasia", desc: "Combinación de hidratación, exfoliación y drenaje para tratar la celulitis y flacidez localizada.", price: "A consultar", duration: "90 min", image: "/images/hidrolipoclasia.webp" },
       { name: "Carboxiterapia", desc: "Infiltración de CO₂ medicinal que estimula la microcirculación y rompe nódulos de grasa.", price: "A consultar", duration: "Según plan", image: "/images/Carboxiterapia.webp" },
       { name: "Lipoláser", desc: "Tecnología láser de baja frecuencia que permeabiliza las membranas adiposas para su eliminación natural.", price: "A consultar", duration: "Según plan", image: "/images/Lipolaser.webp" },
       { name: "Ultracavitación", desc: "Ondas ultrasónicas que fragmentan el tejido graso subcutáneo para reducir medidas localizadas.", price: "A consultar", duration: "Según plan", image: "/images/Ultracavitacion.webp" },
       { name: "Radiofrecuencia", desc: "Energía térmica que estimula la producción de colágeno y elastina para reafirmar la piel.", price: "A consultar", duration: "Según plan", image: "/images/Radiofrecuencia.webp" },
       { name: "Vacumterapia", desc: "Aspiración controlada que activa la circulación sanguínea y linfática, reduciendo la retención.", price: "A consultar", duration: "Según plan", image: "/images/Vacumterapia.webp" },
       { name: "Corrientes TR7", desc: "Electroestimulación que contrae las fibras musculares para tonificar y reafirmar tejidos.", price: "A consultar", duration: "Según plan", image: "/images/CorrientesTR7.webp" },
-      { name: "Metalterapia", desc: "Técnica con placas metálicas que estimula puntos estratégicos para modelar y reactivar la circulación.", price: "A consultar", duration: "Según plan", image: "/images/Metalterapia.webp" },
-      { name: "Fajón Térmico", desc: "Compresa térmica que abre los poros y potencia la absorción de productos reductores y modeladores.", price: "A consultar", duration: "Según plan", image: "/images/FajonTermico.webp" },
-      { name: "Ondas de Choque", desc: "Impactos mecánicos que rompen depósitos de grasa y fibrosis, mejorando la textura de la piel.", price: "A consultar", duration: "Según plan", image: "/images/OndasdeChoque.webp" },
+      { name: "Metalterapia", desc: "Técnica con placas metálicas que estimula puntos estratégicos para modelar y reactivar la circulación.", price: "A consultar", duration: "Según plan", image: "/images/MetalterapiaReal.webp" },
+      { name: "Fajón Térmico", desc: "Compresa térmica que abre los poros y potencia la absorción de productos reductores y modeladores.", price: "A consultar", duration: "Según plan", image: "/images/FajonTermicoReal.webp" },
+      { name: "Ondas de Choque", desc: "Impactos mecánicos que rompen depósitos de grasa y fibrosis, mejorando la textura de la piel.", price: "A consultar", duration: "Según plan", image: "/images/OndasChoqueReal.webp" },
     ],
   },
   {
@@ -81,9 +82,9 @@ const CATEGORIES: { id: string; label: string; services: Service[] }[] = [
     label: "Paquetes",
     services: [
       { name: "Paquetes de Reducción", desc: "Programa personalizado que combina aparatología y técnicas manuales para reducir medidas progresivamente.", price: "Desde $350.000", duration: "Según plan", image: "/images/masajeReductor1.webp" },
-      { name: "Paquetes Post Quirúrgico", desc: "Acompañamiento estético con drenaje linfático y cuidado de tejidos durante la recuperación postoperatoria.", price: "Desde $300.000", duration: "Según plan", image: "/images/masajeReductor1.webp" },
-      { name: "Paquetes de Levantamiento de Glúteos", desc: "Protocolo de aparatología y técnicas manuales para tonificar, elevar y remodelar la zona glútea.", price: "Desde $260.000", duration: "Según plan", image: "/images/masajeReductor1.webp" },
-      { name: "Paquetes Anticelulíticos", desc: "Combinación de tecnologías y masaje profundo para atacar la celulitis en todas sus etapas.", price: "Desde $280.000", duration: "Según plan", image: "/images/masajeReductor1.webp" },
+      { name: "Paquetes Post Quirúrgico", desc: "Acompañamiento estético con drenaje linfático y cuidado de tejidos durante la recuperación postoperatoria.", price: "Desde $300.000", duration: "Según plan", image: "/images/PaquetesDrenajeReal.webp" },
+      { name: "Paquetes de Levantamiento de Glúteos", desc: "Protocolo de aparatología y técnicas manuales para tonificar, elevar y remodelar la zona glútea.", price: "Desde $260.000", duration: "Según plan", image: "/images/PaquetesLevantamientoReal.webp" },
+      { name: "Paquetes Anticelulíticos", desc: "Combinación de tecnologías y masaje profundo para atacar la celulitis en todas sus etapas.", price: "Desde $280.000", duration: "Según plan", image: "/images/PaquetesAnticeluliticosReal.webp" },
     ],
   },
 ]
@@ -105,29 +106,29 @@ export function Services() {
     <section id="servicios" className="bg-[#F0D5DB] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#8B5A60]">Nuestros servicios</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.4em] text-[#8B5A60]">Nuestros servicios</p>
         <h2
           className="mt-4 text-balance text-4xl font-semibold italic leading-tight text-[#3D2E2E] md:text-5xl"
           style={{ fontFamily: cormorant.style.fontFamily }}
         >
           Tratamientos diseñados para ti
         </h2>
-        <p className="mt-4 text-pretty leading-relaxed text-zinc-600">
+        <p className="mt-4 text-pretty leading-relaxed text-[#6B5A5C]">
           Cada servicio está pensado para cuidarte con atención personalizada, usando productos de calidad y técnicas que realmente funcionan.
         </p>
       </div>
 
       {/* Search */}
       <div className="mx-auto mt-10 max-w-md">
-        <div className="flex items-center gap-3 rounded-full border border-[#B86B77]/20 bg-white px-5 shadow-md transition-colors focus-within:border-primary/50">
-          <Search className="h-5 w-5 shrink-0 text-[#8B5A60]" strokeWidth={2} />
+        <div className="flex items-center gap-3 rounded-full border border-[#B86B77]/15 bg-white/80 px-5 shadow-[0_2px_12px_rgba(120,90,96,0.06)] backdrop-blur-sm transition-colors focus-within:border-[#B86B77]/30">
+          <Search className="h-5 w-5 shrink-0 text-[#B86B77]/60" strokeWidth={2} />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar un servicio…"
             aria-label="Buscar un servicio"
-            className="w-full bg-transparent py-3.5 text-sm text-[#3D2E2E] outline-none placeholder:text-zinc-400"
+            className="w-full bg-transparent py-3.5 text-sm text-[#3D2E2E] outline-none placeholder:text-[#B86B77]/40"
           />
           {query && (
             <button
@@ -147,7 +148,7 @@ export function Services() {
         <div
           role="tablist"
           aria-label="Categorías de servicios"
-          className="flex flex-wrap justify-center gap-1 rounded-full border border-[#B86B77]/20 bg-white p-1.5 shadow-md"
+          className="flex flex-wrap justify-center gap-1 rounded-full border border-[#B86B77]/15 bg-white/80 p-1.5 shadow-[0_2px_12px_rgba(120,90,96,0.06)] backdrop-blur-sm"
         >
           {CATEGORIES.map((cat) => (
             <button
@@ -158,7 +159,7 @@ export function Services() {
               className={`rounded-full px-5 py-2.5 text-sm font-medium tracking-wide transition-all duration-300 md:px-7 ${
                 active === cat.id
                   ? "bg-primary text-primary-foreground shadow-sm"
-                  : "text-zinc-600 hover:text-[#2D2424]"
+                  : "text-[#8B5A60] hover:text-[#3D2E2E]"
               }`}
             >
               {cat.label}
@@ -171,7 +172,7 @@ export function Services() {
       {/* Cards */}
       <div className="mt-12 grid gap-5 md:grid-cols-3">
         {filteredServices.length === 0 ? (
-          <div className="col-span-full py-10 text-center text-zinc-600">
+          <div className="col-span-full py-10 text-center text-[#8B5A60]">
             No encontramos servicios que coincidan con "{query}". Prueba con otro término.
           </div>
         ) : (
@@ -181,18 +182,21 @@ export function Services() {
             href={whatsappUrl(`Hola Dani Studio, quiero reservar mi cita de ${service.name}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group animate-fade-up flex flex-col justify-between rounded-3xl border border-amber-900/5 bg-white shadow-md transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-lg overflow-hidden"
+            className="group animate-fade-up card-soft flex flex-col justify-between rounded-3xl overflow-hidden"
             style={{ animationDelay: `${i * 90}ms` }}
           >
             <div className="relative h-48 overflow-hidden">
-              <img
+              <Image
                 src={service.image}
                 alt={service.name}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                loading="lazy"
+                className="object-cover transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               {service.category && (
-                <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#8B5A60] backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#8B5A60] backdrop-blur-md">
                   {service.category}
                 </span>
               )}
@@ -202,14 +206,14 @@ export function Services() {
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-serif text-xl font-bold text-[#3D2E2E]">{service.name}</h3>
                 <ArrowUpRight
-                  className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#B86B77]/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#B86B77]"
                   strokeWidth={1.75}
                 />
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600">{service.desc}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#6B5A5C]">{service.desc}</p>
 
-              <div className="mt-8 flex items-end justify-between border-t border-amber-900/10 pt-5">
-                <span className="text-xs uppercase tracking-widest text-zinc-600">{service.duration}</span>
+              <div className="mt-8 flex items-end justify-between border-t border-[#B86B77]/10 pt-5">
+                <span className="text-xs uppercase tracking-[0.2em] text-[#8B5A60]">{service.duration}</span>
                 <span className="text-lg font-bold tracking-wide text-[#8B5A60]">{service.price}</span>
               </div>
             </div>
@@ -223,7 +227,7 @@ export function Services() {
           href={whatsappUrl("Hola Dani Studio, quiero información sobre sus servicios ✨")}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-transform duration-300 hover:scale-[1.03]"
+          className="btn-glow inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary-foreground shadow-[0_4px_20px_rgba(184,107,119,0.3)] transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_6px_28px_rgba(184,107,119,0.4)]"
         >
           Reservar mi cita
         </a>

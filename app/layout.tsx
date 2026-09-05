@@ -43,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${playfair.variable} ${jakarta.variable} bg-background`}>
       <head>
-        <link rel="preload" as="image" href="/images/hero.webp" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/hero-poster.webp" fetchPriority="high" />
         <link rel="preload" as="video" href="/videos/hero.mp4" />
       </head>
       <body className="font-sans antialiased">

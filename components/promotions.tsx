@@ -1,4 +1,5 @@
 import { Cormorant_Garamond, Dancing_Script } from "next/font/google"
+import Image from "next/image"
 import { ArrowUpRight, Sparkles } from "lucide-react"
 import { whatsappUrl } from "@/lib/site"
 
@@ -39,7 +40,7 @@ const PROMOTIONS: Promotion[] = [
     title: "Masajes Postquirúrgicos",
     desc: "Acompañamiento estético con drenaje linfático y cuidado de tejidos durante tu recuperación.",
     price: "Desde $300.000",
-    image: "/images/masajeReductor1.webp",
+    image: "/images/PaquetesDrenajeReal.webp",
   },
 ]
 
@@ -73,10 +74,13 @@ export function Promotions() {
               style={{ animationDelay: `${i * 90}ms` }}
             >
               <div className="relative h-40 overflow-hidden">
-                <img
+                <Image
                   src={promo.image}
                   alt={promo.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  fill
+                  sizes="(max-width: 900px) 50vw, 25vw"
+                  loading="lazy"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37]/90 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white backdrop-blur">
